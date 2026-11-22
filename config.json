@@ -74,7 +74,7 @@
   },
   "assetPaths": {
     "meteor-dodge": "./assets/repos/meteor-dodge.png",
-    "mathanimations": "./assets/repos/mathanimations.png",
+    "mathanimations": "./assets/repos/mathanimations.jpg",
     "project-sao": "./assets/repos/project-sao.png",
     "chinese-game-project": "./assets/repos/chinese-game-project.png",
     "profile": "./assets/repos/profile.png"
@@ -135,7 +135,7 @@
       "updatedAt": "2026-05-20T14:30:00Z",
       "isRecommended": true,
       "topics": ["python", "manim", "mathematics", "animation", "visualization"],
-      "bannerImage": "./assets/repos/mathanimations.png",
+      "bannerImage": "./assets/repos/mathanimations.jpg",
       "account": "main"
     },
     {

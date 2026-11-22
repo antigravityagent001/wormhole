@@ -74,7 +74,7 @@ export const DEFAULT_CONFIG = {
   },
   assetPaths: {
     'meteor-dodge': './assets/repos/meteor-dodge.png',
-    mathanimations: './assets/repos/mathanimations.png',
+    mathanimations: './assets/repos/mathanimations.jpg',
     'project-sao': './assets/repos/project-sao.png',
     'chinese-game-project': './assets/repos/chinese-game-project.png',
     profile: './assets/repos/profile.png',
@@ -135,7 +135,7 @@ export const DEFAULT_CONFIG = {
       updatedAt: '2026-05-20T14:30:00Z',
       isRecommended: true,
       topics: ['python', 'manim', 'mathematics', 'animation', 'visualization'],
-      bannerImage: './assets/repos/mathanimations.png',
+      bannerImage: './assets/repos/mathanimations.jpg',
       account: 'main',
     },
     {
@@ -347,6 +347,39 @@ export function buildCloneCommands(repo) {
     ssh: `git clone git@github.com:${repo.fullName}.git`,
     cli: `gh repo clone ${repo.fullName}`,
   };
+}
+
+const BANNER_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp', 'svg'];
+
+export function getBannerCandidates(repo, assetPaths = {}) {
+  const normalizedName = String(repo?.name || '').trim().toLowerCase();
+  const configured = repo?.bannerImage || (normalizedName ? assetPaths[normalizedName] : null) || null;
+  const seen = new Set();
+  const candidates = [];
+
+  const addCandidate = (url) => {
+    if (!url || seen.has(url)) return;
+    seen.add(url);
+    candidates.push(url);
+  };
+
+  if (configured) {
+    addCandidate(configured);
+    const base = configured.replace(/\.(png|jpe?g|webp|svg)$/i, '');
+    if (base !== configured) {
+      for (const ext of BANNER_EXTENSIONS) {
+        addCandidate(`${base}.${ext}`);
+      }
+    }
+  }
+
+  if (normalizedName) {
+    for (const ext of BANNER_EXTENSIONS) {
+      addCandidate(`./assets/repos/${normalizedName}.${ext}`);
+    }
+  }
+
+  return candidates;
 }
 
 export function escapeHtml(str) {
@@ -736,7 +769,8 @@ function renderRepoCard(repo) {
   const langColor = repo.language ? (languageColors[repo.language] || '#64748b') : '#64748b';
   const repoJson = encodeURIComponent(JSON.stringify(repo));
   const isCardCopied = state.copiedRepoUrl === repo.htmlUrl;
-  const hasBanner = Boolean(repo.bannerImage);
+  const bannerCandidates = getBannerCandidates(repo, state.config.assetPaths || {});
+  const hasBanner = bannerCandidates.length > 0;
 
   return `
     <article class="repo-card">
@@ -749,11 +783,13 @@ function renderRepoCard(repo) {
       >
         ${hasBanner ? `
           <img
-            src="${escapeHtml(repo.bannerImage)}"
+            src="${escapeHtml(bannerCandidates[0])}"
             alt="${escapeHtml(repo.name)} banner"
             class="card-showcase-img"
             loading="lazy"
-            onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';"
+            data-fallbacks="${escapeHtml(JSON.stringify(bannerCandidates.slice(1)))}"
+            data-fallback-idx="0"
+            onerror="window.handleBannerError && window.handleBannerError(this)"
           />
         ` : ''}
         <div class="code-fallback-box" ${hasBanner ? 'style="display:none;"' : ''}>
@@ -944,6 +980,22 @@ async function initPortal() {
 }
 
 if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  window.handleBannerError = function (img) {
+    try {
+      const fallbacks = JSON.parse(img.getAttribute('data-fallbacks') || '[]');
+      const idx = Number(img.getAttribute('data-fallback-idx') || '0');
+      if (idx < fallbacks.length) {
+        img.setAttribute('data-fallback-idx', String(idx + 1));
+        img.src = fallbacks[idx];
+        return;
+      }
+    } catch {
+      // Fall back to terminal code header if fallback metadata cannot be parsed
+    }
+    img.style.display = 'none';
+    if (img.nextElementSibling) img.nextElementSibling.style.display = 'flex';
+  };
+
   window.switchTab = function (tab) {
     state.activeTab = tab;
     state.userChangedTab = true;

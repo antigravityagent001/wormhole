@@ -9,6 +9,7 @@ import {
   getAvailableLanguages,
   applyFiltersAndSort,
   buildCloneCommands,
+  getBannerCandidates,
 } from './script.js';
 
 test('config.json is valid JSON and normalizes cleanly', () => {
@@ -19,6 +20,10 @@ test('config.json is valid JSON and normalizes cleanly', () => {
   assert.equal(normalized.profile.name, 'bacondev123');
   assert.equal(normalized.profile.accounts.length, 2);
   assert.equal(normalized.repositories.length, 5);
+  assert.equal(normalized.assetPaths.mathanimations, './assets/repos/mathanimations.jpg');
+
+  const mathRepo = normalized.repositories.find((r) => r.name === 'MathAnimations');
+  assert.equal(mathRepo.bannerImage, './assets/repos/mathanimations.jpg');
 
   const recommended = normalized.repositories.filter((r) => r.isRecommended).map((r) => r.name);
   assert.deepEqual(recommended, ['MathAnimations']);
@@ -84,4 +89,30 @@ test('buildCloneCommands builds HTTPS, SSH, and GitHub CLI strings', () => {
   assert.equal(cmds.https, 'git clone https://github.com/bacondev123/MathAnimations.git');
   assert.equal(cmds.ssh, 'git clone git@github.com:bacondev123/MathAnimations.git');
   assert.equal(cmds.cli, 'gh repo clone bacondev123/MathAnimations');
+});
+
+test('getBannerCandidates prioritizes configured path and deduplicates common extensions', () => {
+  const mathCandidates = getBannerCandidates({
+    name: 'MathAnimations',
+    bannerImage: './assets/repos/mathanimations.jpg',
+  });
+  assert.equal(mathCandidates[0], './assets/repos/mathanimations.jpg');
+  assert.deepEqual(mathCandidates, [
+    './assets/repos/mathanimations.jpg',
+    './assets/repos/mathanimations.png',
+    './assets/repos/mathanimations.jpeg',
+    './assets/repos/mathanimations.webp',
+    './assets/repos/mathanimations.svg',
+  ]);
+
+  const saoCandidates = getBannerCandidates(
+    { name: 'Project-SAO-Temporary-Discontinued-' },
+    { 'project-sao-temporary-discontinued-': './assets/repos/project-sao.png' },
+  );
+  assert.equal(saoCandidates[0], './assets/repos/project-sao.png');
+  assert.ok(saoCandidates.includes('./assets/repos/project-sao.jpg'));
+  assert.ok(saoCandidates.includes('./assets/repos/project-sao-temporary-discontinued-.jpg'));
+  assert.equal(new Set(saoCandidates).size, saoCandidates.length);
+
+  assert.deepEqual(getBannerCandidates({}), []);
 });
