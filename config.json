@@ -203,6 +203,28 @@
       "topics": ["profile", "github-config", "portfolio"],
       "bannerImage": "./assets/repos/profile.png",
       "account": "alt"
+    },
+    {
+      "id": "bacondev123-fsm",
+      "name": "fsm",
+      "fullName": "bacondev123/fsm",
+      "owner": {
+        "login": "bacondev123",
+        "avatarUrl": "https://github.com/bacondev123.png",
+        "htmlUrl": "https://github.com/bacondev123"
+      },
+      "description": "Programmatic math animations and visualizations built with Python and Manim.",
+      "htmlUrl": "https://github.com/bacondev123/fsm",
+      "homepage": null,
+      "language": "luau",
+      "stargazersCount": 0,
+      "forksCount": 0,
+      "openIssuesCount": 1,
+      "updatedAt": "2026-05-20T14:30:00Z",
+      "isRecommended": true,
+      "topics": ["library", "depedency"],
+      "bannerImage": "./assets/repos/mathanimations.jpg",
+      "account": "main"
     }
   ]
 }
