@@ -54,7 +54,8 @@
   "githubSync": {
     "enabled": true,
     "recommendedRepos": [
-      "MathAnimations"
+      "MathAnimations",
+      "fsm"
     ],
     "excludedRepos": [
       "robotics",
@@ -91,7 +92,8 @@
     "Java": "#b07219",
     "Go": "#00ADD8",
     "Rust": "#dea584",
-    "Markdown": "#083fa1"
+    "Markdown": "#083fa1",
+    "Luau": "#00A2FF"
   },
   "repositories": [
     {
@@ -203,6 +205,28 @@
       "topics": ["profile", "github-config", "portfolio"],
       "bannerImage": "./assets/repos/profile.png",
       "account": "alt"
+    },
+    {
+      "id": "bacondev123-fsm",
+      "name": "fsm",
+      "fullName": "bacondev123/fsm",
+      "owner": {
+        "login": "bacondev123",
+        "avatarUrl": "https://github.com/bacondev123.png",
+        "htmlUrl": "https://github.com/bacondev123"
+      },
+      "description": "A state machine library that lets you create custom states.",
+      "htmlUrl": "https://github.com/bacondev123/fsm",
+      "homepage": null,
+      "language": "Luau",
+      "stargazersCount": 0,
+      "forksCount": 0,
+      "openIssuesCount": 0,
+      "updatedAt": "2026-05-20T14:30:00Z",
+      "isRecommended": true,
+      "topics": ["library", "dependency"],
+      "bannerImage": null,
+      "account": "main"
     }
   ]
 }

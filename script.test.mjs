@@ -19,14 +19,20 @@ test('config.json is valid JSON and normalizes cleanly', () => {
   assert.equal(normalized.site.title, 'bacondev123 Portal');
   assert.equal(normalized.profile.name, 'bacondev123');
   assert.equal(normalized.profile.accounts.length, 2);
-  assert.equal(normalized.repositories.length, 5);
+  assert.equal(normalized.repositories.length, 6);
   assert.equal(normalized.assetPaths.mathanimations, './assets/repos/mathanimations.jpg');
 
   const mathRepo = normalized.repositories.find((r) => r.name === 'MathAnimations');
   assert.equal(mathRepo.bannerImage, './assets/repos/mathanimations.jpg');
 
+  const fsmRepo = normalized.repositories.find((r) => r.name === 'fsm');
+  assert.ok(fsmRepo);
+  assert.equal(fsmRepo.isRecommended, true);
+  assert.equal(fsmRepo.bannerImage, null);
+  assert.notEqual(fsmRepo.description, mathRepo.description);
+
   const recommended = normalized.repositories.filter((r) => r.isRecommended).map((r) => r.name);
-  assert.deepEqual(recommended, ['MathAnimations']);
+  assert.deepEqual(recommended, ['MathAnimations', 'fsm']);
 });
 
 test('excluded repositories (robotics, bacondev123.github.io) are filtered out', () => {
