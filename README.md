@@ -12,12 +12,12 @@ When adding a repository under `"repositories"`, copy a template block and updat
 
 | Field | What to change | Example |
 | --- | --- | --- |
-| `id` | Unique ID string across all entries | `"bacondev123-fsm"` |
+| `id` | Unique ID string across all entries | `"alyachan000-fsm"` |
 | `name` | Exact GitHub repository name | `"fsm"` |
-| `fullName` | `<owner>/<repo>` (used for merging live GitHub sync data and SSH/CLI clone commands) | `"bacondev123/fsm"` |
-| `owner.login` / `avatarUrl` / `htmlUrl` | GitHub username and profile URL | `"bacondev123"` |
+| `fullName` | `<owner>/<repo>` (used for merging live GitHub sync data and SSH/CLI clone commands) | `"alyachan000/fsm"` |
+| `owner.login` / `avatarUrl` / `htmlUrl` | GitHub username and profile URL | `"alyachan000"` |
 | `description` | Fallback description shown if GitHub API is unavailable | `"A state machine library..."` |
-| `htmlUrl` | Direct link to the repository | `"https://github.com/bacondev123/fsm"` |
+| `htmlUrl` | Direct link to the repository | `"https://github.com/alyachan000/fsm"` |
 | `language` | Primary language (match `"languageColors"` casing, e.g. `"Luau"`, `"Python"`) | `"Luau"` |
 | `isRecommended` | Set `true` to show the `⭐ RECOMMENDED` badge and pin near the top | `true` |
 | `topics` | Array of hashtag labels | `["library", "luau"]` |

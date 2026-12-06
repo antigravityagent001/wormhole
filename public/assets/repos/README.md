@@ -4,9 +4,9 @@ Place your custom repository preview images in this directory (`public/assets/re
 Supported formats: `.png`, `.jpg`, `.jpeg`, `.webp`, `.svg` (the portal checks `config.json` first and then auto-tries these extensions).
 
 Recommended image naming convention (any supported extension):
-- `meteor-dodge.png` -> For bacondev123/meteor-dodge
-- `mathanimations.jpg` (or `.png`) -> For bacondev123/MathAnimations
-- `project-sao.png` -> For bacondev123/Project-SAO-Temporary-Discontinued-
+- `meteor-dodge.png` -> For alyachan000/meteor-dodge
+- `mathanimations.jpg` (or `.png`) -> For alyachan000/MathAnimations
+- `project-sao.png` -> For alyachan000/Project-SAO-Temporary-Discontinued-
 - `chinese-game-project.png` -> For antigravityagent001/Chinese-game-project
 - `profile.png` -> For antigravityagent001/profile
 

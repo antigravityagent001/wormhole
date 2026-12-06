@@ -12,18 +12,22 @@ import {
   getBannerCandidates,
 } from './script.js';
 
-test('config.json is valid JSON and normalizes cleanly', () => {
+test('config.json is valid JSON and normalizes cleanly for alyachan000', () => {
   const raw = JSON.parse(fs.readFileSync(new URL('./config.json', import.meta.url), 'utf8'));
   const normalized = normalizeConfig(raw);
 
-  assert.equal(normalized.site.title, 'bacondev123 Portal');
-  assert.equal(normalized.profile.name, 'bacondev123');
+  assert.equal(normalized.site.title, 'alyachan000 Portal');
+  assert.equal(normalized.profile.name, 'alyachan000');
+  assert.equal(normalized.profile.handle, 'alyachan000');
   assert.equal(normalized.profile.accounts.length, 2);
-  assert.equal(normalized.repositories.length, 6);
+  assert.equal(normalized.profile.accounts[0].username, 'alyachan000');
+  assert.equal(normalized.profile.accounts[0].url, 'https://github.com/alyachan000');
+  assert.equal(normalized.repositories.length, 8);
   assert.equal(normalized.assetPaths.mathanimations, './assets/repos/mathanimations.jpg');
 
   const mathRepo = normalized.repositories.find((r) => r.name === 'MathAnimations');
   assert.equal(mathRepo.bannerImage, './assets/repos/mathanimations.jpg');
+  assert.equal(mathRepo.htmlUrl, 'https://github.com/alyachan000/MathAnimations');
 
   const fsmRepo = normalized.repositories.find((r) => r.name === 'fsm');
   assert.ok(fsmRepo);
@@ -35,28 +39,30 @@ test('config.json is valid JSON and normalizes cleanly', () => {
   assert.deepEqual(recommended, ['MathAnimations', 'fsm']);
 });
 
-test('excluded repositories (robotics, bacondev123.github.io) are filtered out', () => {
+test('excluded repositories (robotics, alyachan000.github.io, bacondev123.github.io) are filtered out', () => {
   assert.equal(isRepoExcluded('robotics'), true);
+  assert.equal(isRepoExcluded('alyachan000.github.io'), true);
   assert.equal(isRepoExcluded('bacondev123.github.io'), true);
   assert.equal(isRepoExcluded('Project-Isla'), true);
   assert.equal(isRepoExcluded('MathAnimations'), false);
+  assert.equal(isRepoExcluded('robotics_2026'), false);
   assert.equal(isRepoExcluded('meteor-dodge'), false);
 });
 
 test('mergeRepositories preserves existing isRecommended=false and excludes legacy repos', () => {
   const base = DEFAULT_CONFIG.repositories;
   const fetched = [
-    { name: 'robotics', fullName: 'bacondev123/robotics', stargazersCount: 99 },
-    { name: 'bacondev123.github.io', fullName: 'bacondev123/bacondev123.github.io', stargazersCount: 10 },
-    { name: 'meteor-dodge', fullName: 'bacondev123/meteor-dodge', stargazersCount: 50, account: 'main' },
-    { name: 'MathAnimations', fullName: 'bacondev123/MathAnimations', stargazersCount: 80, account: 'main' },
-    { name: 'new-experimental-repo', fullName: 'bacondev123/new-experimental-repo', stargazersCount: 3, account: 'main' },
+    { name: 'robotics', fullName: 'alyachan000/robotics', stargazersCount: 99 },
+    { name: 'alyachan000.github.io', fullName: 'alyachan000/alyachan000.github.io', stargazersCount: 10 },
+    { name: 'meteor-dodge', fullName: 'alyachan000/meteor-dodge', stargazersCount: 50, account: 'main' },
+    { name: 'MathAnimations', fullName: 'alyachan000/MathAnimations', stargazersCount: 80, account: 'main' },
+    { name: 'new-experimental-repo', fullName: 'alyachan000/new-experimental-repo', stargazersCount: 3, account: 'main' },
   ];
 
-  const merged = mergeRepositories(base, fetched, DEFAULT_CONFIG.githubSync.excludedRepos, ['MathAnimations']);
+  const merged = mergeRepositories(base, fetched, DEFAULT_CONFIG.githubSync.excludedRepos, ['MathAnimations', 'fsm']);
   const names = merged.map((r) => r.name);
   assert.equal(names.includes('robotics'), false);
-  assert.equal(names.includes('bacondev123.github.io'), false);
+  assert.equal(names.includes('alyachan000.github.io'), false);
   assert.equal(names.includes('new-experimental-repo'), true);
 
   const meteor = merged.find((r) => r.name === 'meteor-dodge');
@@ -71,10 +77,10 @@ test('mergeRepositories preserves existing isRecommended=false and excludes lega
 test('applyFiltersAndSort filters by search, account, language, recommended and sorts accurately', () => {
   const repos = DEFAULT_CONFIG.repositories;
 
-  assert.deepEqual(getAvailableLanguages(repos), ['C#', 'JavaScript', 'Markdown', 'Python']);
+  assert.deepEqual(getAvailableLanguages(repos), ['C#', 'JavaScript', 'Luau', 'Markdown', 'Python']);
 
   const recOnly = applyFiltersAndSort(repos, { onlyRecommended: true });
-  assert.deepEqual(recOnly.map((r) => r.name), ['MathAnimations']);
+  assert.deepEqual(recOnly.map((r) => r.name), ['MathAnimations', 'fsm']);
 
   const altOnly = applyFiltersAndSort(repos, { accountFilter: 'alt', sortBy: 'name' });
   assert.deepEqual(altOnly.map((r) => r.name), ['Chinese-game-project', 'profile']);
@@ -82,19 +88,19 @@ test('applyFiltersAndSort filters by search, account, language, recommended and 
   const searchManim = applyFiltersAndSort(repos, { search: 'manim' });
   assert.deepEqual(searchManim.map((r) => r.name), ['MathAnimations']);
 
-  const byStars = applyFiltersAndSort(repos, { sortBy: 'stars' });
-  assert.equal(byStars[0].name, 'MathAnimations');
-  assert.equal(byStars[byStars.length - 1].name, 'profile');
+  const byName = applyFiltersAndSort(repos, { sortBy: 'name' });
+  assert.equal(byName[0].name, 'Chinese-game-project');
+  assert.equal(byName[byName.length - 1].name, 'Project-SAO-Temporary-Discontinued-');
 });
 
 test('buildCloneCommands builds HTTPS, SSH, and GitHub CLI strings', () => {
   const cmds = buildCloneCommands({
-    htmlUrl: 'https://github.com/bacondev123/MathAnimations',
-    fullName: 'bacondev123/MathAnimations',
+    htmlUrl: 'https://github.com/alyachan000/MathAnimations',
+    fullName: 'alyachan000/MathAnimations',
   });
-  assert.equal(cmds.https, 'git clone https://github.com/bacondev123/MathAnimations.git');
-  assert.equal(cmds.ssh, 'git clone git@github.com:bacondev123/MathAnimations.git');
-  assert.equal(cmds.cli, 'gh repo clone bacondev123/MathAnimations');
+  assert.equal(cmds.https, 'git clone https://github.com/alyachan000/MathAnimations.git');
+  assert.equal(cmds.ssh, 'git clone git@github.com:alyachan000/MathAnimations.git');
+  assert.equal(cmds.cli, 'gh repo clone alyachan000/MathAnimations');
 });
 
 test('getBannerCandidates prioritizes configured path and deduplicates common extensions', () => {
