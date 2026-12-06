@@ -58,21 +58,7 @@
       "fsm"
     ],
     "excludedRepos": [
-      "robotics",
-      "alyachan000.github.io",
-      "alyachan000-github-io",
-      "bacondev123.github.io",
-      "bacondev123-github-io",
-      "project isla",
-      "project-isla",
-      "antigravity-agent-toolkit",
-      "vavr robot se",
-      "vavr-robot-se",
-      "realtime-sensor-mesh",
-      "python youtube downloader project",
-      "python-youtube-downloader",
-      "crms6",
-      "lsms"
+      ""
     ]
   },
   "assetPaths": {
