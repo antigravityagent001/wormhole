@@ -54,7 +54,6 @@
   "githubSync": {
     "enabled": true,
     "recommendedRepos": [
-      "MathAnimations",
       "fsm"
     ],
     "excludedRepos": [
@@ -101,7 +100,7 @@
       "forksCount": 0,
       "openIssuesCount": 0,
       "updatedAt": "2026-11-23T14:17:28Z",
-      "isRecommended": true,
+      "isRecommended": false,
       "topics": ["python", "manim", "mathematics", "animation", "visualization"],
       "bannerImage": "./assets/repos/mathanimations.jpg",
       "account": "main"
